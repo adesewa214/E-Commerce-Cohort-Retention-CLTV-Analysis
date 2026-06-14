@@ -1,0 +1,13 @@
+Data Cleaning Summary
+
+Dataset: Online Retail
+
+Tasks Performed:
+- Removed duplicate records
+- Handled missing values
+- Standardized column formats
+- Converted date fields
+- Generated cleaned dataset
+
+Output File:
+cleaned_data/online_retail_cleaned.csv
