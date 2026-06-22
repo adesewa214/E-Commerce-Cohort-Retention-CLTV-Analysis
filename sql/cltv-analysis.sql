@@ -14,3 +14,20 @@ Totalorders,
 sum(revenue) as Totalrevenue
 from dbo.online_retail_cleaned
 group by CustomerID
+
+--CLTV calculation
+with customer_summary AS (
+select
+customerID, 
+count(distinct invoiceNo) as orders, 
+sum(revenue) as revenue
+from online_retail_cleaned 
+group by CustomerID 
+)
+select 
+customerID, 
+Revenue,
+Orders,
+Revenue * 1.0 / Orders as
+AvgOrderValue
+from customer_summary 
