@@ -32,3 +32,12 @@ Output Files:
 cohort_creation_output.csv
 retention_matrix_output.csv
 kpi_analysis_output.csv
+
+Task 4 - CLTV Analysis 
+
+Added Sql scripts for purchase frequency calculations.
+Customer summary generation.
+CLTV calculations.
+Query testing. 
+
+
