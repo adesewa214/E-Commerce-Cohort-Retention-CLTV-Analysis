@@ -1,5 +1,17 @@
+
+"""
+Data Cleaning Script
+
+Purpose:
+- Load raw retail transaction data
+- Handle missing values
+- Remove duplicates
+- Standardize data types
+- Generate cleaned dataset for cohort analysis
+"""
 import pandas as pd
 # Load dataset
+# Load the raw dataset
 df = pd.read_csv("data/data.csv", encoding="latin1")
 
 print("Shape:")
@@ -44,6 +56,7 @@ print("Cancelled Orders:", cancelled_orders.shape[0])
 print(cancelled_orders.head())
 
 rows_before = df.shape[0]
+
 # Convert InvoiceDate to datetime format
 df = df[
     ~df["InvoiceNo"].astype(str).str.startswith("C")
