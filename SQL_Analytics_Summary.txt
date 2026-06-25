@@ -40,4 +40,9 @@ Customer summary generation.
 CLTV calculations.
 Query testing. 
 
+Task 5 - KPIs Creation
+Calculated  Revenue per customers. 
+Calculated Top customers by revenue.
+Calculated Active and Inactive Customers. 
+
 
