@@ -31,3 +31,22 @@ Orders,
 Revenue * 1.0 / Orders as
 AvgOrderValue
 from customer_summary 
+
+-- average customer lifetime value
+
+with customer_summary AS (
+select
+CustomerID,
+Count(distinct InvoiceNo) as Orders, 
+Sum(Revenue) as Revenue
+From dbo.online_retail_cleaned
+group by CustomerID
+)
+Select 
+Round(avg(Revenue * 1.0 / Orders),2)
+As Average_CLTV
+From customer_summary
+
+
+
+
