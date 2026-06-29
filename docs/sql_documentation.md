@@ -1,5 +1,6 @@
 # SQL Logic Documentation
 
+This document contains the SQL queries used in the project along with their logic, explanation, and business purpose.
 ## 1. Total Revenue
 
 ### SQL Query

@@ -1,5 +1,7 @@
 # KPI Definitions
 
+This document describes the key performance indicators (KPIs) used throughout the project and explains their business significance.
+
 ## Total Revenue
 Formula: Quantity × UnitPrice
 

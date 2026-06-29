@@ -1,5 +1,6 @@
 # Dataset Description
 
+This document provides an overview of the dataset used in the Cohort Analysis project, including dataset structure, key attributes, and data cleaning activities performed before analysis.
 This project uses an online retail transaction dataset.
 
 Columns:
