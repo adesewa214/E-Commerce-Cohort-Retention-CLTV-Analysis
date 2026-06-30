@@ -1,54 +1,35 @@
-CREATE TABLE COHORT_RETENTION_BASE AS
-SELECT 
-    c.COHORT_MONTH,
-    TRUNC(o.INVOICEDATE, 'MM') AS ACTIVITY_MONTH,
-    -- Calculate the exact distance in months from the customer's acquisition date
-    FLOOR(MONTHS_BETWEEN(TRUNC(o.INVOICEDATE, 'MM'), c.COHORT_MONTH)) AS MONTH_NUMBER,
-    COUNT(DISTINCT o.CUSTOMERID) AS ACTIVE_CUSTOMERS,
-    SUM(o.REVENUE) AS TOTAL_REVENUE,
-    COUNT(DISTINCT o.INVOICENO) AS TOTAL_ORDERS
-FROM ONLINE_RETAIL o
-JOIN CUSTOMER_COHORTS c ON o.CUSTOMERID = c.CUSTOMERID
-GROUP BY 
-    c.COHORT_MONTH, 
-    TRUNC(o.INVOICEDATE, 'MM');
-
-----
-
+-- Create Cohort Retention Base Table
 SELECT
-    COHORT_MONTH,
-    -- Month 0 represents the baseline starting size and is always 100%
-    -- Calculate Month 1 Retention %: (Month 1 Active / Month 0 Active) * 100
-    ROUND(
-        100 * MAX(CASE WHEN MONTH_NUMBER = 0 THEN ACTIVE_CUSTOMERS END)
-        / MAX(CASE WHEN MONTH_NUMBER = 0 THEN ACTIVE_CUSTOMERS END),2
-    ) AS MONTH_0,
+    c.Cohort_Month,
 
-   NVL( 
-        ROUND(
-            100 * MAX(CASE WHEN MONTH_NUMBER = 1 THEN ACTIVE_CUSTOMERS END)
-            / MAX(CASE WHEN MONTH_NUMBER = 0 THEN ACTIVE_CUSTOMERS END),2
-        ),
-    0
-    )AS MONTH_1,
+    -- Activity Month (first day of the invoice month)
+    DATEFROMPARTS(YEAR(o.InvoiceDate), MONTH(o.InvoiceDate), 1) AS Activity_Month,
 
-    NVL(
-        ROUND(
-            100 * MAX(CASE WHEN MONTH_NUMBER = 2 THEN ACTIVE_CUSTOMERS END)
-            / MAX(CASE WHEN MONTH_NUMBER = 0 THEN ACTIVE_CUSTOMERS END),2
-        ),
-    0
-    )AS MONTH_2,
+    -- Number of months since first purchase
+    DATEDIFF(
+        MONTH,
+        c.Cohort_Month,
+        DATEFROMPARTS(YEAR(o.InvoiceDate), MONTH(o.InvoiceDate), 1)
+    ) AS Month_Number,
 
-    NVL(
-        ROUND(
-            100 * MAX(CASE WHEN MONTH_NUMBER = 3 THEN ACTIVE_CUSTOMERS END)
-            / MAX(CASE WHEN MONTH_NUMBER = 0 THEN ACTIVE_CUSTOMERS END),2
-        ),
-    0
-    )
-    AS MONTH_3
+    COUNT(DISTINCT o.CustomerID) AS Active_Customers,
+    SUM(o.Revenue) AS Total_Revenue,
+    COUNT(DISTINCT o.InvoiceNo) AS Total_Orders
 
-FROM COHORT_RETENTION_BASE
-GROUP BY COHORT_MONTH
-ORDER BY COHORT_MONTH;
+INTO Cohort_Retention_Base
+
+FROM dbo.online_retail_cleaned o
+JOIN dbo.CUSTOMER_COHORTS c
+    ON o.CustomerID = c.CustomerID
+
+GROUP BY
+    c.Cohort_Month,
+    DATEFROMPARTS(YEAR(o.InvoiceDate), MONTH(o.InvoiceDate), 1)
+
+ORDER BY
+    c.Cohort_Month,
+    Activity_Month;
+     
+    --test 
+    SELECT TOP (5) *
+    from dbo.online_retail_cleaned
