@@ -62,3 +62,24 @@ This dashboard is designed for:
 ## Data Refresh
 
 The dashboard should be refreshed whenever the underlying cleaned dataset is updated to ensure accurate reporting.
+## Dashboard Features
+
+The dashboard provides interactive features to help users analyze customer behavior and business performance efficiently.
+
+### Available Filters
+- Country
+- Cohort Month
+- Invoice Date (if applicable)
+
+### User Instructions
+1. Select a country using the filter to view region-specific insights.
+2. Navigate between dashboard pages to explore different analyses.
+3. Hover over charts to view detailed values.
+4. Click on chart elements to cross-filter related visuals.
+5. Reset filters to return to the default dashboard view.
+
+### Intended Users
+- Business Analysts
+- Sales Managers
+- Marketing Teams
+- Project Stakeholders
