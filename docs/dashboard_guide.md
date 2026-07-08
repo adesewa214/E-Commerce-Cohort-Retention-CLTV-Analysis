@@ -83,3 +83,11 @@ The dashboard provides interactive features to help users analyze customer behav
 - Sales Managers
 - Marketing Teams
 - Project Stakeholders
+## Dashboard Screenshots
+
+The screenshots of each dashboard page will be added after the Power BI dashboard development is completed. Each screenshot will include a brief explanation of the visualizations, KPIs, and user interactions available on that page.
+
+### Planned Dashboard Pages
+- Executive Summary Dashboard
+- Customer Analytics Dashboard
+- Cohort Analysis Dashboard
