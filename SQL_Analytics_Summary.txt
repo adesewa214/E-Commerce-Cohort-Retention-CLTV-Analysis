@@ -1,0 +1,48 @@
+SQL Analytics Summary
+
+Dataset: Online Retail
+
+Tasks Performed:
+
+Task 1 - Cohort Creation
+
+Identified each customer's first purchase month.
+Created the CUSTOMER_COHORTS table.
+Assigned customers to cohorts based on acquisition month.
+
+Task 2 - Cohort Retention Analysis
+
+Created the COHORT_RETENTION_BASE table.
+Calculated activity month and month number for each customer.
+Built a cohort retention matrix.
+Calculated Month 0, Month 1, Month 2, and Month 3 retention percentages.
+
+Task 3 - KPI Analysis
+
+Calculated Total Revenue.
+Calculated Total Customers.
+Calculated Total Orders.
+Calculated Average Order Value (AOV).
+Calculated Repeat Purchase Rate.
+Calculated Retention Rate.
+Calculated Churn Rate.
+
+Output Files:
+
+cohort_creation_output.csv
+retention_matrix_output.csv
+kpi_analysis_output.csv
+
+Task 4 - CLTV Analysis 
+
+Added Sql scripts for purchase frequency calculations.
+Customer summary generation.
+CLTV calculations.
+Query testing. 
+
+Task 5 - KPIs Creation
+Calculated  Revenue per customers. 
+Calculated Top customers by revenue.
+Calculated Active and Inactive Customers. 
+
+

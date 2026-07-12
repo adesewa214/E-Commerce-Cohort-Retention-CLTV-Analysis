@@ -1,0 +1,8 @@
+SELECT
+    ROUND(
+        100 -
+        (SUM(CASE WHEN MONTH_NUMBER = 1 THEN ACTIVE_CUSTOMERS END) * 100 /
+         SUM(CASE WHEN MONTH_NUMBER = 0 THEN ACTIVE_CUSTOMERS END)),
+        2
+    ) AS CHURN_RATE
+FROM dbo.Cohort_Retention_Base
