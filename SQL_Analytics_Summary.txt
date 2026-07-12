@@ -44,5 +44,8 @@ Task 5 - KPIs Creation
 Calculated  Revenue per customers. 
 Calculated Top customers by revenue.
 Calculated Active and Inactive Customers. 
-
-
+Calculated Top countries by revenue.
+Calculated Top customers by revenue.
+Calculated Monthly revenue Trend. 
+Created Revenue by country. 
+Calculated Average CLTV.
